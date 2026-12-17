@@ -22,10 +22,14 @@ yaroslav.GainExperience(25);
 Console.WriteLine($"После лечения, Ярослав: {yaroslav.Health}");
 Console.WriteLine($"Опыт Ярослава: {yaroslav.Experience}");
 
+Console.WriteLine();
+Console.WriteLine($"Ярослав жив: {yaroslav.IsAlive()}");
+Console.WriteLine($"Артём жив: {artem.IsAlive()}");
 
-
-
-
+Console.WriteLine();
+Console.WriteLine(yaroslav.GetInfo());
+Console.WriteLine(anastasia.GetInfo());
+Console.WriteLine(artem.GetInfo());
 
 Console.WriteLine();
 Console.WriteLine("===============================");

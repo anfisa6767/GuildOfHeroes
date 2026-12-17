@@ -38,4 +38,12 @@ public class Hero {
 
         Experience += amount;
     }
+
+    public bool IsAlive() {
+        return Health > 0;
+    }
+
+    public string GetInfo() {
+        return $"Герой: {Name} | Здоровье: {Health} | Уровень: {Level} | Опыт: {Experience}";
+    }
 }
