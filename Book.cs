@@ -1,15 +1,41 @@
 public class Book {
-    public string Name;
-    public string Author;
-    public int Pages;
-    public int Year;
-    public bool IsFree;
+    public string Name { get; private set; }
+    public string Author { get; private set; }
+    public int Pages { get; private set; }
+    public int Year { get; private set; }
+    public bool IsFree { get; private set; }
+
+    public bool IsOld {
+        get {
+            return Year < 1900;
+        }
+    }
 
     public Book(string name, string author, int pages, int year) {
-        Name = name;
-        Author = author;
-        Pages = pages;
-        Year = year;
+        if (name == null || name == "") {
+            Name = "Без названия";
+        } else {
+            Name = name;
+        }
+
+        if (author == null || author == "") {
+            Author = "Неизвестный автор";
+        } else {
+            Author = author;
+        }
+
+        if (pages <= 0) {
+            Pages = 100;
+        } else {
+            Pages = pages;
+        }
+
+        if (year <= 0) {
+            Year = 2000;
+        } else {
+            Year = year;
+        }
+
         IsFree = true;
     }
 
@@ -29,11 +55,8 @@ public class Book {
         IsFree = true;
     }
 
-    public bool IsOld() {
-        return Year < 1900;
-    }
-
     public string GetInfo() {
-        return $"Книга: {Name} | Автор: {Author} | Страниц: {Pages} | Год: {Year} | Свободна: {IsFree}";
+        string status = IsFree ? "Свободна" : "На руках";
+        return $"Книга: {Name} | Автор: {Author} | Страниц: {Pages} | Год: {Year} | Статус: {status}";
     }
 }
