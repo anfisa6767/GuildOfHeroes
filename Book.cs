@@ -12,4 +12,28 @@ public class Book {
         Year = year;
         IsFree = true;
     }
+
+    public void TakeBook() {
+        if (!IsFree) {
+            return;
+        }
+
+        IsFree = false;
+    }
+
+    public void ReturnBook() {
+        if (IsFree) {
+            return;
+        }
+
+        IsFree = true;
+    }
+
+    public bool IsOld() {
+        return Year < 1900;
+    }
+
+    public string GetInfo() {
+        return $"Книга: {Name} | Автор: {Author} | Страниц: {Pages} | Год: {Year} | Свободна: {IsFree}";
+    }
 }

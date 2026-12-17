@@ -39,29 +39,20 @@ Book b1 = new Book("Война и мир", "Лев Толстой", 1300, 1869);
 Book b2 = new Book("Тихий Дон", "Михаил Шолохов", 1600, 1928);
 Book b3 = new Book("Евгений Онегин", "Александр Пушкин", 224, 1833);
 
-b1.IsFree = false;
+b1.TakeBook();
+Console.WriteLine($"После выдачи, Война и мир свободна: {b1.IsFree}");
 
-Console.WriteLine(">>> Книга 1 <<<");
-Console.WriteLine($"Название: {b1.Name}");
-Console.WriteLine($"Автор: {b1.Author}");
-Console.WriteLine($"Страниц: {b1.Pages}");
-Console.WriteLine($"Год издания: {b1.Year}");
-Console.WriteLine($"Свободна: {b1.IsFree}");
+b1.TakeBook();
+Console.WriteLine($"После повторной выдачи: {b1.IsFree}");
 
-Console.WriteLine();
-
-Console.WriteLine(">>> Книга 2 <<<");
-Console.WriteLine($"Название: {b2.Name}");
-Console.WriteLine($"Автор: {b2.Author}");
-Console.WriteLine($"Страниц: {b2.Pages}");
-Console.WriteLine($"Год издания: {b2.Year}");
-Console.WriteLine($"Свободна: {b2.IsFree}");
+b1.ReturnBook();
+Console.WriteLine($"После возврата, Война и мир свободна: {b1.IsFree}");
 
 Console.WriteLine();
+Console.WriteLine($"Война и мир старая книга: {b1.IsOld()}");
+Console.WriteLine($"Тихий Дон старая книга: {b2.IsOld()}");
 
-Console.WriteLine(">>> Книга 3 <<<");
-Console.WriteLine($"Название: {b3.Name}");
-Console.WriteLine($"Автор: {b3.Author}");
-Console.WriteLine($"Страниц: {b3.Pages}");
-Console.WriteLine($"Год издания: {b3.Year}");
-Console.WriteLine($"Свободна: {b3.IsFree}");
+Console.WriteLine();
+Console.WriteLine(b1.GetInfo());
+Console.WriteLine(b2.GetInfo());
+Console.WriteLine(b3.GetInfo());
